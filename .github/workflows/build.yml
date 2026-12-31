@@ -6,13 +6,13 @@ on:
       panel:
         description: "Display panel (tianma / huaxing / both)"
         type: choice
-        options: [both, tianma, huaxing]
-        default: both
+        options: [tianma, huaxing, both]
+        default: tianma
       ui:
         description: "User interface"
         type: choice
-        options: [phosh, plasma-mobile, gnome-mobile, sxmo-de-sway, console]
-        default: phosh
+        options: [plasma-desktop, plasma-mobile, phosh, gnome-mobile, sxmo-de-sway, console]
+        default: plasma-desktop
       channel:
         description: "Nura channel (edge = rolling, vXX.YY = release)"
         type: choice
@@ -31,10 +31,6 @@ on:
         type: choice
         options: [ext4, f2fs, btrfs]
         default: ext4
-      password:
-        description: "Initial PIN/password (ignored if secret NURA_PASSWORD is set)"
-        type: string
-        default: "147147"
       runner:
         description: "Runner (arm = native & fast, x86 = qemu emulation & slow)"
         type: choice
@@ -65,14 +61,14 @@ jobs:
     steps:
       - id: m
         run: |
-          panel="${{ inputs.panel || 'both' }}"
+          panel="${{ inputs.panel || 'tianma' }}"
           if [ "$panel" = "both" ]; then
             echo 'panels=["tianma","huaxing"]' >> "$GITHUB_OUTPUT"
           else
             echo "panels=[\"$panel\"]" >> "$GITHUB_OUTPUT"
           fi
           echo "runner=${{ inputs.runner || 'ubuntu-24.04-arm' }}" >> "$GITHUB_OUTPUT"
-          echo "tag=nura-vayu-${{ inputs.ui || 'phosh' }}-${{ inputs.channel || 'edge' }}-$(date -u +%Y%m%d)-r${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "tag=nura-vayu-${{ inputs.ui || 'plasma-desktop' }}-${{ inputs.channel || 'edge' }}-$(date -u +%Y%m%d)-r${{ github.run_number }}" >> "$GITHUB_OUTPUT"
 
   build:
     needs: setup
@@ -85,12 +81,13 @@ jobs:
         panel: ${{ fromJSON(needs.setup.outputs.panels) }}
     env:
       PANEL: ${{ matrix.panel }}
-      UI: ${{ inputs.ui || 'phosh' }}
+      UI: ${{ inputs.ui || 'plasma-desktop' }}
+      SERVICE_MANAGER: ${{ (inputs.ui == 'sxmo-de-sway' || inputs.ui == 'console') && 'openrc' || 'systemd' }}
       CHANNEL: ${{ inputs.channel || 'edge' }}
       UI_EXTRAS: ${{ inputs.ui_extras && 'true' || 'false' }}
       EXTRA_PACKAGES: ${{ inputs.extra_packages }}
       FILESYSTEM: ${{ inputs.filesystem || 'ext4' }}
-      NURA_PASSWORD: ${{ secrets.NURA_PASSWORD || inputs.password || '147147' }}
+      NURA_PASSWORD: ${{ secrets.NURA_PASSWORD }}
       COMPRESS: zstd
       BUILD_DIR: ${{ github.workspace }}/build
       OUT_DIR: ${{ github.workspace }}/out
@@ -110,6 +107,13 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq git python3 openssl kpartx util-linux \
                procps coreutils zstd xz-utils
+
+      - name: Validate build secret
+        run: |
+          if [ -z "$NURA_PASSWORD" ]; then
+            echo "::error::Add NURA_PASSWORD under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
 
       - name: Build image
         id: build
@@ -171,7 +175,7 @@ jobs:
             echo 'cd nura-xiaomi-vayu-<panel>-*/ && ./flash.sh'
             echo '```'
             echo
-            echo "Default PIN/password: \`147147\` unless changed at build time — change it with \`passwd\`."
+            echo "Initial login password is the Actions secret NURA_PASSWORD; change it after first boot with passwd."
             echo
             echo "⚠️ Flashing \`userdata\` erases everything on the phone."
           } > notes.md

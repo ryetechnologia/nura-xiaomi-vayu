@@ -72,9 +72,9 @@ is never touched.
 
 ```bash
 cd ~/nura            # or /home/developer/nura
-./build.sh --panel tianma                       # Phosh, edge, default PIN 147147
-./build.sh --panel huaxing --ui plasma-mobile
-./build.sh --panel tianma --extra "htop vim tmux" --password 2468
+./build.sh --panel tianma --ui plasma-desktop --password "YOUR_PASSWORD"
+./build.sh --panel huaxing --ui plasma-desktop --password "YOUR_PASSWORD"
+./build.sh --panel tianma --extra "htop vim tmux" --password "YOUR_PASSWORD"
 ./build.sh --help                               # all options
 ```
 
@@ -103,16 +103,17 @@ Defaults live in `config.env`. Precedence: `config.env` < environment variable <
 | Variable         | Option          | Default           | Meaning |
 |------------------|-----------------|-------------------|---------|
 | `PANEL`          | `--panel`       | `tianma`          | `tianma` or `huaxing` |
-| `UI`             | `--ui`          | `phosh`           | `phosh`, `plasma-mobile`, `gnome-mobile`, `sxmo-de-sway`, `console` |
+| `UI`             | `--ui`          | `plasma-desktop`  | `plasma-desktop`, `plasma-mobile`, `phosh`, `gnome-mobile`, `sxmo-de-sway`, `console` |
 | `CHANNEL`        | `--channel`     | `edge`            | `edge` (rolling) or a release, e.g. `v26.06` |
 | `UI_EXTRAS`      | `--ui-extras`   | `false`           | optional UI extra packages |
-| `NURA_PASSWORD`  | `--password`    | `147147`          | initial password / lock screen PIN |
+| `NURA_PASSWORD`  | `--password`    | required          | initial password / lock screen PIN |
+| `SERVICE_MANAGER`| –              | `systemd`         | service manager; Plasma Desktop requires systemd |
 | `NURA_USER`      | `--user`        | `user`            | user name |
 | `HOSTNAME_NURA`  | `--hostname`    | `nura-vayu`       | hostname |
 | `EXTRA_PACKAGES` | `--extra`       | –                 | additional packages, space separated |
 | `FILESYSTEM`     | `--filesystem`  | `ext4`            | `ext4`, `f2fs`, `btrfs`, `xfs` |
-| `TIMEZONE`       | –               | `Europe/Berlin`   | time zone |
-| `LOCALE`         | –               | `de_DE.UTF-8`     | language (e.g. `en_US.UTF-8`) |
+| `TIMEZONE`       | –               | `Asia/Makassar`   | time zone |
+| `LOCALE`         | –               | `en_US.UTF-8`     | language (e.g. `id_ID.UTF-8`) |
 | `PMB_REF`        | `--pmb-ref`     | `latest`          | pmbootstrap version (tag/branch) |
 | `COMPRESS`       | `--compress`    | `zstd`            | `zstd`, `xz`, `none` |
 
@@ -141,7 +142,7 @@ cd out/nura-xiaomi-vayu-tianma-phosh-edge-*/ && ./flash.sh
 | `-s SERIAL`     | pick a specific device when several are connected |
 | `-y`            | no confirmation prompt |
 
-The first boot takes 1–2 minutes. Log in with the PIN (default `147147`) and run `passwd`
+The first boot takes 1–2 minutes. Log in using the password configured in `NURA_PASSWORD` and run `passwd`
 right away. Over USB the phone also shows up as a network device
 (`ssh user@172.16.42.1`, if SSH is installed/enabled).
 
@@ -174,24 +175,23 @@ git push -u origin main
 Under **Settings → Actions → General → Workflow permissions** allow "Read and write permissions"
 so the release job can create releases.
 
-Optionally create a secret `NURA_PASSWORD` under **Settings → Secrets and variables → Actions**.
-It is then used instead of the input field and does not show up in the run parameters.
+Create a required secret named `NURA_PASSWORD` under **Settings → Secrets and variables → Actions** before starting a build. The workflow intentionally has no public password input or fallback password, so the initial password is not exposed in workflow parameters or logs.
 
 ### Start a new build
 
 1. Open **Actions → "Build Nura image (POCO X3 Pro / vayu)"** in the repository
 2. Click **Run workflow**
-3. Pick the options and start:
+3. Pick the options and start. The defaults target the Tianma panel and KDE Plasma Desktop; the Actions secret `NURA_PASSWORD` must already be configured:
 
 | Input            | Meaning |
 |------------------|---------|
-| `panel`          | `both` (default, builds tianma **and** huaxing in parallel), `tianma`, `huaxing` |
+| `panel`          | `tianma` (default), `huaxing`, `both` |
 | `ui`             | user interface |
 | `channel`        | `edge` or a release |
 | `ui_extras`      | UI extra packages |
 | `extra_packages` | additional packages |
 | `filesystem`     | filesystem |
-| `password`       | initial PIN (ignored if the secret `NURA_PASSWORD` exists) |
+| `NURA_PASSWORD`  | required Actions secret; sets the initial login password |
 | `runner`         | `ubuntu-24.04-arm` = native aarch64, approx. 30–60 min · `ubuntu-24.04` = x86 with QEMU emulation, much slower |
 | `release`        | publish the result as a GitHub release |
 
