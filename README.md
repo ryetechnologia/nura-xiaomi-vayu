@@ -107,6 +107,7 @@ Defaults live in `config.env`. Precedence: `config.env` < environment variable <
 | `CHANNEL`        | `--channel`     | `edge`            | `edge` (rolling) or a release, e.g. `v26.06` |
 | `UI_EXTRAS`      | `--ui-extras`   | `false`           | optional UI extra packages |
 | `NURA_PASSWORD`  | `--password`    | required          | initial password / lock screen PIN |
+| `SERVICE_MANAGER`| –              | `systemd`         | service manager; Plasma Desktop requires systemd |
 | `NURA_USER`      | `--user`        | `user`            | user name |
 | `HOSTNAME_NURA`  | `--hostname`    | `nura-vayu`       | hostname |
 | `EXTRA_PACKAGES` | `--extra`       | –                 | additional packages, space separated |
