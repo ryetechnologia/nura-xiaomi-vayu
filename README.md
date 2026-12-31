@@ -111,8 +111,8 @@ Defaults live in `config.env`. Precedence: `config.env` < environment variable <
 | `HOSTNAME_NURA`  | `--hostname`    | `nura-vayu`       | hostname |
 | `EXTRA_PACKAGES` | `--extra`       | –                 | additional packages, space separated |
 | `FILESYSTEM`     | `--filesystem`  | `ext4`            | `ext4`, `f2fs`, `btrfs`, `xfs` |
-| `TIMEZONE`       | –               | `Europe/Berlin`   | time zone |
-| `LOCALE`         | –               | `de_DE.UTF-8`     | language (e.g. `en_US.UTF-8`) |
+| `TIMEZONE`       | –               | `Asia/Makassar`   | time zone |
+| `LOCALE`         | –               | `en_US.UTF-8`     | language (e.g. `id_ID.UTF-8`) |
 | `PMB_REF`        | `--pmb-ref`     | `latest`          | pmbootstrap version (tag/branch) |
 | `COMPRESS`       | `--compress`    | `zstd`            | `zstd`, `xz`, `none` |
 
@@ -184,7 +184,7 @@ Create a required secret named `NURA_PASSWORD` under **Settings → Secrets and 
 
 | Input            | Meaning |
 |------------------|---------|
-| `panel`          | `both` (default, builds tianma **and** huaxing in parallel), `tianma`, `huaxing` |
+| `panel`          | `tianma` (default), `huaxing`, `both` |
 | `ui`             | user interface |
 | `channel`        | `edge` or a release |
 | `ui_extras`      | UI extra packages |
