@@ -81,7 +81,7 @@ jobs:
         panel: ${{ fromJSON(needs.setup.outputs.panels) }}
     env:
       PANEL: ${{ matrix.panel }}
-      UI: ${{ inputs.ui || 'phosh' }}
+      UI: ${{ inputs.ui || 'plasma-desktop' }}
       CHANNEL: ${{ inputs.channel || 'edge' }}
       UI_EXTRAS: ${{ inputs.ui_extras && 'true' || 'false' }}
       EXTRA_PACKAGES: ${{ inputs.extra_packages }}
@@ -174,7 +174,7 @@ jobs:
             echo 'cd nura-xiaomi-vayu-<panel>-*/ && ./flash.sh'
             echo '```'
             echo
-            echo "Default PIN/password: \`147147\` unless changed at build time — change it with \`passwd\`."
+            echo "Initial login password is the Actions secret NURA_PASSWORD; change it after first boot with passwd."
             echo
             echo "⚠️ Flashing \`userdata\` erases everything on the phone."
           } > notes.md
