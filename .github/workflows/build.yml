@@ -82,6 +82,7 @@ jobs:
     env:
       PANEL: ${{ matrix.panel }}
       UI: ${{ inputs.ui || 'plasma-desktop' }}
+      SERVICE_MANAGER: ${{ (inputs.ui == 'sxmo-de-sway' || inputs.ui == 'console') && 'openrc' || 'systemd' }}
       CHANNEL: ${{ inputs.channel || 'edge' }}
       UI_EXTRAS: ${{ inputs.ui_extras && 'true' || 'false' }}
       EXTRA_PACKAGES: ${{ inputs.extra_packages }}
