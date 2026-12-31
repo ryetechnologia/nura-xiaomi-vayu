@@ -31,7 +31,7 @@ Options:
   -c, --channel NAME     Nura channel: edge | v26.06 | ...   (default: edge)
   -p, --panel NAME       Display panel: tianma | huaxing      (default: tianma)
   -u, --ui NAME          UI: plasma-desktop | plasma-mobile | phosh |
-                         gnome-mobile | sxmo-de-sway | console (default: phosh)
+                         gnome-mobile | sxmo-de-sway | console (default: plasma-desktop)
       --ui-extras        Install the UI's optional extras
   -P, --password PW      Required initial user password (no default)
       --user NAME        Login user name                      (default: user)
