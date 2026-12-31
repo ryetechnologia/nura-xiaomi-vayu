@@ -72,9 +72,9 @@ is never touched.
 
 ```bash
 cd ~/nura            # or /home/developer/nura
-./build.sh --panel tianma                       # Phosh, edge, default PIN 147147
+./build.sh --panel tianma --ui plasma-desktop --password "YOUR_PASSWORD"
 ./build.sh --panel huaxing --ui plasma-desktop
-./build.sh --panel tianma --extra "htop vim tmux" --password 2468
+./build.sh --panel tianma --extra "htop vim tmux" --password "YOUR_PASSWORD"
 ./build.sh --help                               # all options
 ```
 
@@ -141,7 +141,7 @@ cd out/nura-xiaomi-vayu-tianma-phosh-edge-*/ && ./flash.sh
 | `-s SERIAL`     | pick a specific device when several are connected |
 | `-y`            | no confirmation prompt |
 
-The first boot takes 1–2 minutes. Log in with the PIN (default `147147`) and run `passwd`
+The first boot takes 1–2 minutes. Log in using the password configured in `NURA_PASSWORD` and run `passwd`
 right away. Over USB the phone also shows up as a network device
 (`ssh user@172.16.42.1`, if SSH is installed/enabled).
 
