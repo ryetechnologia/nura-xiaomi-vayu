@@ -68,7 +68,7 @@ jobs:
             echo "panels=[\"$panel\"]" >> "$GITHUB_OUTPUT"
           fi
           echo "runner=${{ inputs.runner || 'ubuntu-24.04-arm' }}" >> "$GITHUB_OUTPUT"
-          echo "tag=nura-vayu-${{ inputs.ui || 'phosh' }}-${{ inputs.channel || 'edge' }}-$(date -u +%Y%m%d)-r${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "tag=nura-vayu-${{ inputs.ui || 'plasma-desktop' }}-${{ inputs.channel || 'edge' }}-$(date -u +%Y%m%d)-r${{ github.run_number }}" >> "$GITHUB_OUTPUT"
 
   build:
     needs: setup
