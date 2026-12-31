@@ -73,7 +73,7 @@ is never touched.
 ```bash
 cd ~/nura            # or /home/developer/nura
 ./build.sh --panel tianma                       # Phosh, edge, default PIN 147147
-./build.sh --panel huaxing --ui plasma-mobile
+./build.sh --panel huaxing --ui plasma-desktop
 ./build.sh --panel tianma --extra "htop vim tmux" --password 2468
 ./build.sh --help                               # all options
 ```
@@ -174,14 +174,13 @@ git push -u origin main
 Under **Settings → Actions → General → Workflow permissions** allow "Read and write permissions"
 so the release job can create releases.
 
-Optionally create a secret `NURA_PASSWORD` under **Settings → Secrets and variables → Actions**.
-It is then used instead of the input field and does not show up in the run parameters.
+Create a required secret named `NURA_PASSWORD` under **Settings → Secrets and variables → Actions** before starting a build. The workflow intentionally has no public password input or fallback password, so the initial password is not exposed in workflow parameters or logs.
 
 ### Start a new build
 
 1. Open **Actions → "Build Nura image (POCO X3 Pro / vayu)"** in the repository
 2. Click **Run workflow**
-3. Pick the options and start:
+3. Pick the options and start. The defaults target the Tianma panel and KDE Plasma Desktop; the Actions secret `NURA_PASSWORD` must already be configured:
 
 | Input            | Meaning |
 |------------------|---------|
