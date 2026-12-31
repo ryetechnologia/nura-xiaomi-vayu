@@ -30,10 +30,10 @@ command line options override both.
 Options:
   -c, --channel NAME     Nura channel: edge | v26.06 | ...   (default: edge)
   -p, --panel NAME       Display panel: tianma | huaxing      (default: tianma)
-  -u, --ui NAME          UI: phosh | plasma-mobile | gnome-mobile |
-                         sxmo-de-sway | console | ...          (default: phosh)
+  -u, --ui NAME          UI: plasma-desktop | plasma-mobile | phosh |
+                         gnome-mobile | sxmo-de-sway | console (default: phosh)
       --ui-extras        Install the UI's optional extras
-  -P, --password PW      Initial user password                (default: 147147)
+  -P, --password PW      Required initial user password (no default)
       --user NAME        Login user name                      (default: user)
       --hostname NAME    Hostname                             (default: nura-vayu)
   -e, --extra "a b c"    Extra packages (space separated)
