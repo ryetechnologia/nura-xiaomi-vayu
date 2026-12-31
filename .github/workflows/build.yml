@@ -61,7 +61,7 @@ jobs:
     steps:
       - id: m
         run: |
-          panel="${{ inputs.panel || 'both' }}"
+          panel="${{ inputs.panel || 'tianma' }}"
           if [ "$panel" = "both" ]; then
             echo 'panels=["tianma","huaxing"]' >> "$GITHUB_OUTPUT"
           else
