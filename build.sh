@@ -131,6 +131,7 @@ cat <<EOF
     channel    : $CHANNEL (pmaports branch: $PMAPORTS_BRANCH)
     panel      : $PANEL
     ui         : $UI (extras: $UI_EXTRAS)
+    service mgr: $SERVICE_MANAGER
     user       : $NURA_USER
     hostname   : $HOSTNAME_NURA
     filesystem : $FILESYSTEM
@@ -222,6 +223,7 @@ work = $WORK_DIR
 device = $DEVICE
 kernel = $PANEL
 ui = $UI
+service_manager = $SERVICE_MANAGER
 ui_extras = $ui_extras_cfg
 user = $NURA_USER
 hostname = $HOSTNAME_NURA
