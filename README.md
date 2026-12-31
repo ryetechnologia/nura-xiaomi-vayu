@@ -73,7 +73,7 @@ is never touched.
 ```bash
 cd ~/nura            # or /home/developer/nura
 ./build.sh --panel tianma --ui plasma-desktop --password "YOUR_PASSWORD"
-./build.sh --panel huaxing --ui plasma-desktop
+./build.sh --panel huaxing --ui plasma-desktop --password "YOUR_PASSWORD"
 ./build.sh --panel tianma --extra "htop vim tmux" --password "YOUR_PASSWORD"
 ./build.sh --help                               # all options
 ```
@@ -103,10 +103,10 @@ Defaults live in `config.env`. Precedence: `config.env` < environment variable <
 | Variable         | Option          | Default           | Meaning |
 |------------------|-----------------|-------------------|---------|
 | `PANEL`          | `--panel`       | `tianma`          | `tianma` or `huaxing` |
-| `UI`             | `--ui`          | `phosh`           | `phosh`, `plasma-mobile`, `gnome-mobile`, `sxmo-de-sway`, `console` |
+| `UI`             | `--ui`          | `plasma-desktop`  | `plasma-desktop`, `plasma-mobile`, `phosh`, `gnome-mobile`, `sxmo-de-sway`, `console` |
 | `CHANNEL`        | `--channel`     | `edge`            | `edge` (rolling) or a release, e.g. `v26.06` |
 | `UI_EXTRAS`      | `--ui-extras`   | `false`           | optional UI extra packages |
-| `NURA_PASSWORD`  | `--password`    | `147147`          | initial password / lock screen PIN |
+| `NURA_PASSWORD`  | `--password`    | required          | initial password / lock screen PIN |
 | `NURA_USER`      | `--user`        | `user`            | user name |
 | `HOSTNAME_NURA`  | `--hostname`    | `nura-vayu`       | hostname |
 | `EXTRA_PACKAGES` | `--extra`       | –                 | additional packages, space separated |
@@ -190,7 +190,7 @@ Create a required secret named `NURA_PASSWORD` under **Settings → Secrets and 
 | `ui_extras`      | UI extra packages |
 | `extra_packages` | additional packages |
 | `filesystem`     | filesystem |
-| `password`       | initial PIN (ignored if the secret `NURA_PASSWORD` exists) |
+| `NURA_PASSWORD`  | required Actions secret; sets the initial login password |
 | `runner`         | `ubuntu-24.04-arm` = native aarch64, approx. 30–60 min · `ubuntu-24.04` = x86 with QEMU emulation, much slower |
 | `release`        | publish the result as a GitHub release |
 
